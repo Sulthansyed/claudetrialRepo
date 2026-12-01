@@ -15,15 +15,15 @@ const F = { mono: '"PM", monospace', sans: '"IN", sans-serif', serif: '"PF", ser
 
 // ---------- objects on the table (world units ≈ px at zoom 1) ----------
 const OBJ = {
-  george:   { src: 'img/george.jpg',   x: 560,  y: 700,  w: 640, rot: -1.2, kind: 'slide',    focus: [0.50, 0.17] },
+  george:   { src: 'img/george.jpg',   x: 560,  y: 700,  w: 640, rot: -1.2, kind: 'slide',    focus: [0.545, 0.10] },
   victoria: { src: 'img/victoria.jpg', x: 400,  y: 1900, w: 520, rot: -2.5, kind: 'slide',    focus: [0.63, 0.19] },
-  eugenie:  { src: 'img/eugenie.jpg',  x: 1060, y: 2000, w: 470, rot: 3.5,  kind: 'slide',    focus: [0.50, 0.24] },
-  henry:    { src: 'img/henry.jpg',    x: 560,  y: 3050, w: 430, rot: -2,   kind: 'negative', focus: [0.50, 0.30] },
+  eugenie:  { src: 'img/eugenie.jpg',  x: 1060, y: 2000, w: 470, rot: 3.5,  kind: 'slide',    focus: [0.51, 0.32] },
+  henry:    { src: 'img/henry.jpg',    x: 560,  y: 3050, w: 330, rot: -2,   kind: 'negative', focus: [0.49, 0.44] },
   invoice:  { src: 'img/invoice.jpg',  x: 640,  y: 3950, w: 960, rot: 1.0,  kind: 'paper',    focus: [0.50, 0.22] },
 };
 // lines on the invoice (texture-normalised boxes), set once the scan is seen
-const INV = { date: [0.62, 0.05, 0.98, 0.17], addr: [0.03, 0.15, 0.55, 0.27], trade: [0.03, 0.02, 0.55, 0.15] };
-const SLOT_Y = 4950, SLOTS = [{ x: 300, name: 'PERFUME BOTTLE' }, { x: 750, name: 'RECEIPT' }, { x: 1200, name: 'LABEL' }];
+const INV = { date: [0.60, 0.11, 0.94, 0.19], addr: [0.53, 0.06, 0.74, 0.115], item: [0.015, 0.72, 0.62, 0.785], royal: [0.10, 0.40] };
+const SLOT_Y = 4950, SLOTS = [{ x: 405, name: 'PERFUME BOTTLE' }, { x: 750, name: 'RECEIPT' }, { x: 1095, name: 'LABEL' }];
 const RULER = { x: 230, y0: 5650, py: 30, from: 1968, to: 2026 };   // year → world y
 const ry = yr => RULER.y0 + (yr - 1970) * RULER.py;
 const TABLE = { x0: -260, y0: -260, x1: 1760, y1: ry(2026) + 1100 };
@@ -70,8 +70,8 @@ function buildCamera() {
     [h.dropI - 0.25, [I[0], I[1] + 160, 0.98, -0.5]],
     [h.address - 0.5, [I[0], I[1] + 190, 1.0, -0.5]],
     [h.liftI, [I[0] + 10, I[1] + 230, 1.04, -0.3]],
-    [h.slots + 0.2, [750, SLOT_Y + 220, 0.66, 0]],
-    [h.noLabel + 0.8, [750, SLOT_Y + 230, 0.70, 0]],
+    [h.slots + 0.2, [750, SLOT_Y + 160, 0.86, 0]],
+    [h.noLabel + 0.8, [750, SLOT_Y + 150, 0.90, 0]],
     [h.ruler + 0.6, [560, ry(1976) + 60, 0.66, 0]],
     [h.y1979 + 0.4, [560, ry(1981) + 60, 0.64, 0]],
     [h.y2010 - 0.2, [560, ry(2005), 0.62, 0]],
@@ -86,9 +86,10 @@ function buildCamera() {
     { k: 'george', p: G, t0: -1, t1: h.liftG },
     { k: 'victoria', p: V, t0: h.dropV, t1: h.dropE - 0.42 },
     { k: 'eugenie', p: E, t0: h.dropE, t1: h.liftE },
-    { k: 'henry', p: Hn, t0: h.dropH, t1: h.liftH, develop: h.develop },
+    { k: 'henry', p: Hn, t0: h.dropH, t1: h.liftH, develop: h.develop, m: 1.5 },
     { k: 'invoice', p: fp('invoice', (INV.date[0] + INV.date[2]) / 2, (INV.date[1] + INV.date[3]) / 2), t0: h.dropI, t1: h.address - 0.35 },
-    { k: 'invoice', p: fp('invoice', (INV.addr[0] + INV.addr[2]) / 2, (INV.addr[1] + INV.addr[3]) / 2), t0: h.address - 0.1, t1: h.liftI },
+    { k: 'invoice', p: fp('invoice', (INV.addr[0] + INV.addr[2]) / 2, (INV.addr[1] + INV.addr[3]) / 2), t0: h.address - 0.1, t1: h.clothes - 0.45, band: 'addr', lit: h.address },
+    { k: 'invoice', p: fp('invoice', 0.33, 0.75), t0: h.clothes - 0.05, t1: h.liftI, band: 'item', lit: h.clothes, m: 1.9 },
   ];
 }
 function cam(t) { const [cx, cy, z, r] = CAM(t); return { cx, cy, z, r: r * Math.PI / 180 }; }
@@ -166,14 +167,14 @@ function drawObj(t, k, L, opt) {
     // the address line lights, the rest dims
     const lit = opt.inv || 0;
     if (lit > 0) {
-      const [u0, v0, u1, v1] = INV.addr;
+      const [u0, v0, u1, v1] = INV[opt.band];
       c.fillStyle = `rgba(20,22,26,${0.38 * lit})`;
       c.beginPath(); c.rect(-o.w / 2, -h / 2, o.w, h);
       c.rect(-o.w / 2 + u1 * o.w, -h / 2 + v0 * h, (u0 - u1) * o.w, (v1 - v0) * h); c.fill('evenodd');
       c.fillStyle = `rgba(255,236,200,${0.25 * lit})`; c.fillRect(-o.w / 2 + u0 * o.w, -h / 2 + v0 * h, (u1 - u0) * o.w, (v1 - v0) * h);
     }
     if (opt.underline > 0) {
-      const [u0, , u1, v1] = INV.addr;
+      const [u0, , u1, v1] = INV[opt.band];
       c.strokeStyle = COL.sig; c.lineWidth = 5; c.beginPath();
       c.moveTo(-o.w / 2 + u0 * o.w, -h / 2 + v1 * h); c.lineTo(-o.w / 2 + lerp(u0, u1, opt.underline) * o.w, -h / 2 + v1 * h); c.stroke();
     }
@@ -187,7 +188,7 @@ function drawSlots(t, L) {
   SLOTS.forEach((s, i) => {
     const q = eo(seg(p, i * 0.2, i * 0.2 + 0.6));
     if (q <= 0) return;
-    const w = 340, h = 420, x = s.x - w / 2, y = SLOT_Y - h / 2;
+    const w = 290, h = 380, x = s.x - w / 2, y = SLOT_Y - h / 2;
     c.save(); c.setLineDash([16, 12]); c.lineWidth = 4; c.strokeStyle = `rgba(40,44,50,${0.55 * q * L})`;
     // draw the outline progressively
     c.lineDashOffset = 0; c.globalAlpha = q;
@@ -235,8 +236,10 @@ function tag(C, wx, wy, side, t0, lines, opt = {}) {
   const p = eo(seg(TT, t0, t0 + 0.45));
   if (p <= 0 || (opt.alpha ?? 1) <= 0) return;
   const [sx, sy] = w2s(C, wx, wy);
+  const zone = opt.free ? 1 : Math.min(seg(sy, 560, 660), 1 - seg(sy, 1180, 1260));
+  if (zone <= 0) return;
   const len = (opt.len || 120) * p, dir = side === 'up' ? -1 : 1;
-  c.save(); c.globalAlpha = opt.alpha ?? 1;
+  c.save(); c.globalAlpha = (opt.alpha ?? 1) * zone;
   c.strokeStyle = COL.sig; c.fillStyle = COL.sig; c.lineWidth = 3;
   c.beginPath(); c.arc(sx, sy, 7, 0, Math.PI * 2); c.fill();
   c.beginPath(); c.arc(sx, sy, 17 + 4 * (1 - p), 0, Math.PI * 2); c.stroke();
@@ -277,7 +280,7 @@ function loupeState(t) {
   return null;
 }
 function drawLoupe(t, C, Lp) {
-  const R = 250 * C.z * Lp.sc, [sx, sy] = w2s(C, Lp.p[0], Lp.p[1]), m = 2.3;
+  const R = 250 * C.z * Lp.sc, [sx, sy] = w2s(C, Lp.p[0], Lp.p[1]), m = Lp.m || 2.3;
   c.save(); c.globalAlpha = Lp.a;
   // shadow on the table
   c.fillStyle = 'rgba(0,0,0,0.16)'; c.beginPath(); c.ellipse(sx + 16 * Lp.sc, sy + 26 * Lp.sc, R * 1.12, R * 1.12, 0, 0, Math.PI * 2); c.fill();
@@ -290,7 +293,7 @@ function drawLoupe(t, C, Lp) {
   c.translate(sx, sy); c.scale(m, m); c.translate(-sx, -sy);
   const opt = {};
   if (Lp.dev) { opt.develop = Lp.dev; opt.lp = Lp.p; }
-  if (Lp.k === 'invoice') { opt.inv = seg(TT, HIT.address, HIT.address + 0.4); opt.underline = eo(seg(TT, HIT.address + 0.2, HIT.address + 0.8)); }
+  if (Lp.band) { opt.band = Lp.band; opt.inv = seg(TT, Lp.lit, Lp.lit + 0.4); opt.underline = eo(seg(TT, Lp.lit + 0.2, Lp.lit + 0.8)); }
   drawWorld(t, C, opt);
   c.restore();
   c.save(); c.globalAlpha = Lp.a;
@@ -386,11 +389,15 @@ function indexPanel(t) {
     if (a <= 0) return;
     const yy = y + 30 + i * rowH;
     c.save(); c.globalAlpha = a; c.translate(40 * (1 - q), 0);
-    if (keep && off > 0) {   // the last thing glowing: "1760?"
-      const k = eo(off); c.translate(lerp(0, 120, k), lerp(0, 940 - yy, k)); c.scale(lerp(1, 2.4, k), lerp(1, 2.4, k));
-      c.shadowColor = 'rgba(255,120,40,0.8)'; c.shadowBlur = 30 * k;
+    let fx = x, fy = yy, fs = 46;
+    if (keep && off > 0) {   // the last thing glowing: "1760?" moves to the centre and grows
+      const k = eo(off); fx = lerp(x, W / 2 - 30, k); fy = lerp(yy, 1000, k); fs = lerp(46, 150, k);
+      c.shadowColor = 'rgba(255,120,40,0.8)'; c.shadowBlur = 40 * k;
     }
-    c.fillStyle = i === 0 ? COL.sig : '#fff'; c.font = `600 46px ${F.mono}`; c.textAlign = 'left'; c.fillText(r[0], x, yy);
+    c.fillStyle = i === 0 ? COL.sig : '#fff'; c.font = `600 ${fs}px ${F.mono}`;
+    c.textAlign = keep && off > 0 ? 'center' : 'left';
+    if (keep && off > 0) { const k = eo(off); c.textAlign = 'left'; const wq = c.measureText(r[0]).width; fx = lerp(x, W / 2 - wq / 2 - 20, k); }
+    c.fillText(r[0], fx, fy);
     c.shadowColor = 'transparent';
     c.globalAlpha = a * (keep ? 1 - off : 1);
     c.fillStyle = '#c9ced6'; c.font = `500 32px ${F.sans}`; c.fillText(r[1], x + 210, yy - 4);
@@ -398,7 +405,7 @@ function indexPanel(t) {
     c.restore();
     if (q >= 1 && off <= 0) TXT.push({ id: 'idx' + i, text: r.join(' '), x0: x, y0: yy - 46, x1: x + w - 60, y1: yy + 10 });
   });
-  if (off > 0.6) TXT.push({ id: 'end1760', text: '1760?', x0: 180, y0: 820, x1: 640, y1: 960 });
+  if (off > 0.6) TXT.push({ id: 'end1760', text: '1760?', x0: 300, y0: 880, x1: 780, y1: 1020 });
 }
 
 function roundRect(x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
@@ -420,15 +427,17 @@ function render(t) {
   if (t < h.index) {
     const gp = fp('george', 0.78, 0.62); tag(C, gp[0], gp[1], 'down', 1.2, [['GEORGE III', tagF[0]], ['King from 1760', tagF[1], '#d8dce2']], { id: 'tagG', len: 90, alpha: tz });
     const vp = fp('victoria', 0.86, 0.46); tag(C, vp[0], vp[1], 'down', h.dropV + 0.3, [['QUEEN VICTORIA', tagF[0]], ['reigned 1837–1901', tagF[1], '#d8dce2']], { id: 'tagV', len: 50, alpha: tz });
-    const ep = fp('eugenie', 0.3, 0.6); tag(C, ep[0], ep[1], 'down', h.dropE + 0.3, [['EMPRESS EUGÉNIE', tagF[0]], ['France, 1853–1870', tagF[1], '#d8dce2']], { id: 'tagE', len: 40, alpha: tz });
-    const hp = fp('henry', 0.85, 0.75); tag(C, hp[0], hp[1], 'down', h.dropH + 0.9, [['HENRY CREED', tagF[0]], ['tailor', tagF[1], '#d8dce2']], { id: 'tagH', len: 60, alpha: tz });
+    const ep = fp('eugenie', 0.25, 0.72); tag(C, ep[0], ep[1], 'down', h.dropE + 0.3, [['EMPRESS EUGÉNIE', tagF[0]], ['France, 1853–1870', tagF[1], '#d8dce2']], { id: 'tagE', len: 40, alpha: tz });
+    const rp = fp('invoice', ...INV.royal); tag(C, rp[0], rp[1], 'down', h.year1902 + 1.0, [['ROYAL WARRANTS', tagF[0]], ['printed on a tailor’s bill', tagF[1], '#d8dce2']], { id: 'tagR', len: 50, alpha: tz });
+    const ip = fp('invoice', 0.86, 0.79); tag(C, ip[0], ip[1], 'down', h.clothes + 0.2, [['RED VELVET FACINGS', tagF[0]], ['25 francs', tagF[1], '#d8dce2']], { id: 'tagI', len: 40, alpha: tz });
+    const hp = fp('henry', 0.12, 0.97); tag(C, hp[0], hp[1], 'down', h.dropH + 0.9, [['HENRY CREED', tagF[0]], ['tailor', tagF[1], '#d8dce2']], { id: 'tagH', len: 60, alpha: tz });
     // the ruler's records
-    const rec = (yr, t0, lines, id) => tag(C, RULER.x, ry(yr), 'down', t0, lines, { id, len: 40, align: 'left' });
+    const rec = (yr, t0, lines, id) => tag(C, RULER.x, ry(yr), 'down', t0, lines, { id, len: 40, align: 'left', free: true });
     if (t > h.ruler) {
       rec(1979, h.y1979, [['1979', `600 60px ${F.mono}`, COL.sig], ['First perfume trademark', `500 30px ${F.sans}`]], 'r1979');
       const l2010 = [['2010', `600 60px ${F.mono}`, COL.sig], ['Aventus launches', `500 30px ${F.sans}`]];
       rec(2010, h.y2010, l2010, 'r2010');
-      tag(C, RULER.x + 4, ry(2010) - 8, 'up', h.anniv - 0.2, [['1760 + 250 = 2010', `600 34px ${F.mono}`, '#ffb27a']], { id: 'math', len: 50, align: 'left' });
+      tag(C, RULER.x + 4, ry(2010) - 8, 'up', h.anniv - 0.2, [['1760 + 250 = 2010', `600 34px ${F.mono}`, '#ffb27a']], { id: 'math', len: 50, align: 'left', free: true });
       const l2023 = [['2023', `600 60px ${F.mono}`, COL.sig], ['Kering buys Creed', `500 30px ${F.sans}`]];
       if (t >= h.price) l2023.push(['reported price ≈ €3.5 bn', `600 30px ${F.mono}`, '#ffb27a']);
       rec(2023, h.y2023, l2023, 'r2023');
@@ -483,9 +492,9 @@ function events() {
 async function load() {
   TL = await (await fetch('out/timeline.json')).json(); HIT = TL.hit;
   for (const k in OBJ) OBJ[k].k = k;
-  OBJ.george.cat = 'PORTRAIT · ALLAN RAMSAY STUDIO · c.1761–62';
+  OBJ.george.cat = 'ALLAN RAMSAY · GEORGE III · 1762';
   OBJ.victoria.cat = 'PHOTOGRAPH · ALEXANDER BASSANO · 1882';
-  OBJ.eugenie.cat = 'PORTRAIT';
+  OBJ.eugenie.cat = 'F. X. WINTERHALTER · 1854';
   await Promise.all(Object.entries(OBJ).map(([k, o]) => loadImg(k, o.src)));
   await document.fonts.load(`600 40px "PM"`); await document.fonts.load(`600 40px "IN"`); await document.fonts.load(`700 40px "PF"`);
   await document.fonts.ready;
