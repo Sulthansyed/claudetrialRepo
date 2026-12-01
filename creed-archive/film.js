@@ -425,11 +425,11 @@ function render(t) {
   const ta = 1 - seg(t, h.lightsOff - 0.3, h.lightsOff);
   const tz = seg(C.z, 0.5, 0.6);
   if (t < h.index) {
-    const gp = fp('george', 0.78, 0.62); tag(C, gp[0], gp[1], 'down', 1.2, [['GEORGE III', tagF[0]], ['King from 1760', tagF[1], '#d8dce2']], { id: 'tagG', len: 90, alpha: tz });
+    const gp = fp('george', 0.86, 0.30); tag(C, gp[0], gp[1], 'down', 1.2, [['GEORGE III', tagF[0]], ['King from 1760', tagF[1], '#d8dce2']], { id: 'tagG', len: 90, alpha: tz });
     const vp = fp('victoria', 0.86, 0.46); tag(C, vp[0], vp[1], 'down', h.dropV + 0.3, [['QUEEN VICTORIA', tagF[0]], ['reigned 1837–1901', tagF[1], '#d8dce2']], { id: 'tagV', len: 50, alpha: tz });
-    const ep = fp('eugenie', 0.25, 0.72); tag(C, ep[0], ep[1], 'down', h.dropE + 0.3, [['EMPRESS EUGÉNIE', tagF[0]], ['France, 1853–1870', tagF[1], '#d8dce2']], { id: 'tagE', len: 40, alpha: tz });
+    const ep = fp('eugenie', 0.86, 0.62); tag(C, ep[0], ep[1], 'down', h.dropE + 0.3, [['EMPRESS EUGÉNIE', tagF[0]], ['France, 1853–1870', tagF[1], '#d8dce2']], { id: 'tagE', len: 40, alpha: tz });
     const rp = fp('invoice', ...INV.royal); tag(C, rp[0], rp[1], 'down', h.year1902 + 1.0, [['ROYAL WARRANTS', tagF[0]], ['printed on a tailor’s bill', tagF[1], '#d8dce2']], { id: 'tagR', len: 50, alpha: tz });
-    const ip = fp('invoice', 0.86, 0.79); tag(C, ip[0], ip[1], 'down', h.clothes + 0.2, [['RED VELVET FACINGS', tagF[0]], ['25 francs', tagF[1], '#d8dce2']], { id: 'tagI', len: 40, alpha: tz });
+    const ip = fp('invoice', 0.86, 0.79); tag(C, ip[0], ip[1], 'up', h.clothes - 0.7, [['VELVET FACINGS', tagF[0]], ['25 francs', tagF[1], '#d8dce2']], { id: 'tagI', len: 40, alpha: tz });
     const hp = fp('henry', 0.12, 0.97); tag(C, hp[0], hp[1], 'down', h.dropH + 0.9, [['HENRY CREED', tagF[0]], ['tailor', tagF[1], '#d8dce2']], { id: 'tagH', len: 60, alpha: tz });
     // the ruler's records
     const rec = (yr, t0, lines, id) => tag(C, RULER.x, ry(yr), 'down', t0, lines, { id, len: 40, align: 'left', free: true });
