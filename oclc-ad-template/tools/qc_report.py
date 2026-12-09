@@ -13,11 +13,12 @@ import numpy as np
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from ctx import cfg, OUT, NAME
 REF = sys.argv[1] if len(sys.argv) > 1 else "8322a10"   # Step 2, approved
-cfg = json.loads((ROOT / "config/upkk-2027.json").read_text())
 fps, N, W, H = cfg["format"]["fps"], cfg["format"]["frames"], cfg["format"]["width"], cfg["format"]["height"]
-mp4 = ROOT / "out/oclc-upkk-2027.mp4"
-frames = ROOT / "out/_work/film"
+mp4 = OUT / f"{NAME}.mp4"
+frames = OUT / "_work/film"
 lines, fails = [], []
 say = lines.append
 def check(ok, msg):
@@ -25,7 +26,7 @@ def check(ok, msg):
     if not ok: fails.append(msg)
 run = lambda c: subprocess.run(c, capture_output=True, text=True, check=True).stdout
 
-say("OCLC UPKK 2027: QC report")
+say(f"OCLC {cfg.get('title', cfg['id'])}: QC report")
 say("=" * 60)
 # ---------- format ----------
 v = json.loads(run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0", "-show_entries",
@@ -75,7 +76,7 @@ for s in cfg["scenes"]:
     t = s["timing"]; say(f"          {s['id']:<12} {t['start_frame']:>3}-{t['end_frame']:<3}  {t['start_s']:6.3f}s {t['end_s']:6.3f}s")
 
 # ---------- text ----------
-tq = json.loads((ROOT / "out/qc/text.json").read_text())
+tq = json.loads((OUT / "qc/text.json").read_text())
 short = [r for r in tq if not r["text"].startswith("LOGO") and r["seconds"] < 1.2]
 touch = [r for r in tq if r["settled"] is not None and r["settled"] < 4]
 check(not short, f"every text readable >= 1.2 s (shortest: {min((r for r in tq if not r['text'].startswith('LOGO')), key=lambda r: r['seconds'])['text']} "
@@ -94,25 +95,36 @@ def at_ref(p):
     return subprocess.run(["git", "-C", str(ROOT), "show", f"{REF}:oclc-ad-template/{p}"], capture_output=True, text=True, check=True).stdout
 same_rigs = subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", REF, "--", "characters", "config/brand.json"]).returncode == 0
 check(same_rigs, f"characters/ and config/brand.json identical to the approved commit {REF}")
-old = json.loads(at_ref("config/upkk-2027.json"))
-key = lambda c: [(s["id"], s["on_screen_text"], s["vo_text"], s.get("jawi")) for s in c["scenes"]]
-check(key(old) == key(cfg), "scene order, on-screen text, VO lines and scene Jawi identical to the approved commit")
-signed = json.loads((ROOT / "sheet/jawi-words.json").read_text())
-cps = lambda w: [f"U+{ord(c):04X}" for c in w]
-check([(w["rumi"], w["jawi"]) for w in cfg["jawi_words"]] == [(w["rumi"], w["jawi"]) for w in signed] and
-      all(cps(w["jawi"]) == [l["cp"] for l in w["letters"]] for w in signed),
-      "Jawi words identical to the signed sheet: " + "; ".join(f"{w['rumi']} {' '.join(l['cp'] for l in w['letters'])}" for w in signed))
-film_arabic = sorted({r["text"] for r in tq if re.search(r"[\u0600-\u06FF]", r["text"])})
-check(set(film_arabic) <= {w["jawi"] for w in signed}, f"only signed Jawi words appear in the film ({len(film_arabic)} distinct)")
+if cfg["id"] == "upkk-2027":
+    old = json.loads(at_ref("config/upkk-2027.json"))
+    key = lambda c: [(s["id"], s["on_screen_text"], s["vo_text"], s.get("jawi")) for s in c["scenes"]]
+    check(key(old) == key(cfg), "scene order, on-screen text, VO lines and scene Jawi identical to the approved commit")
+    signed = json.loads((ROOT / "sheet/jawi-words.json").read_text())
+    cps = lambda w: [f"U+{ord(c):04X}" for c in w]
+    check([(w["rumi"], w["jawi"]) for w in cfg["jawi_words"]] == [(w["rumi"], w["jawi"]) for w in signed] and
+          all(cps(w["jawi"]) == [l["cp"] for l in w["letters"]] for w in signed),
+          "Jawi words identical to the signed sheet: " + "; ".join(f"{w['rumi']} {' '.join(l['cp'] for l in w['letters'])}" for w in signed))
+    film_arabic = sorted({r["text"] for r in tq if re.search(r"[\u0600-\u06FF]", r["text"])})
+    check(set(film_arabic) <= {w["jawi"] for w in signed}, f"only signed Jawi words appear in the film ({len(film_arabic)} distinct)")
+else:
+    # later episodes: the voice-over must be the approved draft, and no Arabic script may appear unless it is signed off
+    approved = json.loads((ROOT / "episodes" / cfg["id"] / "lines.json").read_text(encoding="utf-8"))["lines"]
+    check([s["vo_text"] for s in cfg["scenes"]] == [l["vo"] for l in approved] and [s["vo_tts_text"] for s in cfg["scenes"]] == [l["tts"] for l in approved],
+          f"voice-over lines identical to the approved draft (episodes/{cfg['id']}/lines.json)")
+    check([[o["text"] for o in s["on_screen_text"]] for s in cfg["scenes"]] == [l["on_screen"] for l in approved],
+          "on-screen text identical to the approved draft")
+    film_arabic = sorted({r["text"] for r in tq if re.search(r"[\u0600-\u06FF]", r["text"])})
+    allowed = {w["jawi"] for w in cfg.get("jawi_words", [])}
+    check(set(film_arabic) <= allowed, f"no Arabic-script text on screen ({len(film_arabic)} found, {len(allowed)} signed off)")
 brand = json.loads((ROOT / "config/brand.json").read_text())
-txt_all = " ".join(r["text"] for r in tq)
+txt_all = " ".join(r["text"] for r in tq if not r["text"].startswith("LOGO"))
 nums = re.findall(r"\d[\d\-–]*", txt_all)
 check(re.findall(r"\d{3}-\d{3} \d{4}", txt_all) == [brand["contact"]["whatsapp_display"]], "only the brand WhatsApp number appears")
-say(f"          all numbers on screen: {' '.join(sorted(set(nums)))} (UPKK 2027, programme numbers, 4/3/12/6–8, the brand WhatsApp)")
+say(f"          all numbers on screen: {' '.join(sorted(set(nums)))}")
 
 say("=" * 60)
 say(f"{'ALL CHECKS PASS' if not fails else str(len(fails)) + ' CHECK(S) FAILED'}")
-(ROOT / "out/qc").mkdir(parents=True, exist_ok=True)
-(ROOT / "out/qc/report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+(OUT / "qc").mkdir(parents=True, exist_ok=True)
+(OUT / "qc/report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print("\n".join(lines))
 sys.exit(1 if fails else 0)

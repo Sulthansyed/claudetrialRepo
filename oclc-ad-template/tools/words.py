@@ -11,7 +11,8 @@ Scenes refer to words by their vo_tts_text spelling (lower case), e.g. cue "u" =
 import json, pathlib, re, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-cfg = json.loads((ROOT / "config/upkk-2027.json").read_text())
+import sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from ctx import cfg, OUT
 fps = cfg["format"]["fps"]
 
 
@@ -59,5 +60,5 @@ for sc in cfg["scenes"]:
     for x in words: x["t0"] = round(x["t0"] + off, 3); x["t1"] = round(x["t1"] + off, 3)
     res[sc["id"]] = words
     report.append(f"{sc['id']:<12} {how}: " + " ".join(f"{x['w']}@{x['t0']:.2f}" for x in words))
-(ROOT / "out/vo-words.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+(OUT / "vo-words.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
 print("\n".join(report))

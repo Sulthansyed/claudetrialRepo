@@ -2,12 +2,11 @@
 //   node tools/render_film.mjs [workers=3]  -> out/_work/film/00000.png ... + events.json
 import fs from 'node:fs';
 import path from 'node:path';
-import { openPage, ROOT } from './page.mjs';
+import { openPage, ROOT, cfg, OUT } from './page.mjs';
 
-const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/upkk-2027.json'), 'utf8'));
 const { width: W, height: H, fps: FPS, frames: N } = cfg.format;
 const workers = +(process.argv[2] || 3);
-const dir = path.join(ROOT, 'out/_work/film');
+const dir = path.join(OUT, '_work/film');
 fs.rmSync(dir, { recursive: true, force: true });
 fs.mkdirSync(dir, { recursive: true });
 const t0 = Date.now();

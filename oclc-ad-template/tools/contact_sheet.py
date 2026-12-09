@@ -3,10 +3,10 @@
 import json, pathlib, sys
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-frames = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "out/_work/film"
-out = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "out/qc/contact-sheet.png"
-cfg = json.loads((ROOT / "config/upkk-2027.json").read_text())
+import sys, pathlib as _pl; sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from ctx import ROOT, cfg, CFG_PATH, OUT, NAME
+frames = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else OUT / "_work/film"
+out = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else OUT / "qc/contact-sheet.png"
 fps, N = cfg["format"]["fps"], cfg["format"]["frames"]
 scene = lambda f: [s["id"] for s in cfg["scenes"] if f >= s["timing"]["start_frame"]][-1]
 cols, rows, tw, th, lab, pad = 6, 5, 300, 533, 54, 14

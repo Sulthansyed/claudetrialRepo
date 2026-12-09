@@ -1,0 +1,471 @@
+{
+  "id": "ep2",
+  "title": "Episode 2: Online ke? Anak fokus tak?",
+  "brand": "config/brand.json",
+  "paths": {
+    "out": "out/ep2"
+  },
+  "layout_module": "scenes/ep2.js",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration_s": 30,
+    "frames": 900,
+    "language": "ms"
+  },
+  "safe_zone": {
+    "_note": "TikTok / Reels. All essential text and the logo stay inside this box.",
+    "x0": 72,
+    "x1": 940,
+    "y0": 200,
+    "y1": 1536,
+    "min_headline_px": 64,
+    "min_body_px": 44
+  },
+  "motion": {
+    "character_fps": 12,
+    "_note": "characters step at 12 fps (pose sampled at floor(t*12)/12); camera, text and props move every frame"
+  },
+  "vo": {
+    "final_dir": "assets/vo/ep2",
+    "scratch_dir": "out/ep2/vo-scratch",
+    "scratch_voice": "ms-MY-YasminNeural",
+    "scratch_rate": "+0%",
+    "max_speedup": 1.05,
+    "lead_in_s": 0.3,
+    "breath_s": 0.4,
+    "min_last_scene_s": 4.0,
+    "end_hold_s": 1.8,
+    "end_hold_min_s": 1.5,
+    "tighten_pauses": "auto",
+    "_note": "lines play at 1.0x as recorded; if needed pauses are shortened, then padding, then the ending (1.8 -> 1.5 s); a speed-up up to max_speedup is the last resort and is printed as a warning",
+    "fit": {
+      "tempo": 1.0,
+      "lead_s": 0.3,
+      "breath_s": 0.4,
+      "pauses": "as recorded",
+      "end_hold_s": 1.933
+    }
+  },
+  "music": {
+    "rotate": 1,
+    "seed": 9,
+    "_note": "same instruments as episode 1; the chord order is rotated so the series does not sound identical"
+  },
+  "thumbnail": false,
+  "jawi_words": [],
+  "cues_note": "scenes[].cues: which spoken word (vo_tts_text spelling, lower case) each on-screen beat waits for. Change these when you change a VO line.",
+  "scenes": [
+    {
+      "id": "e2-hook",
+      "beat": "Hook",
+      "on_screen_text": [
+        {
+          "role": "headline",
+          "text": "BELAJAR ONLINE?"
+        },
+        {
+          "role": "headline",
+          "text": "ANAK BOLEH FOKUS?"
+        }
+      ],
+      "vo_text": "Belajar online? Anak boleh fokus ke?",
+      "vo_tts_text": "Belajar online? Anak boleh fokus ke?",
+      "characters": [
+        {
+          "id": "girl",
+          "pose": "neutral -> confused"
+        }
+      ],
+      "props": [
+        "desk",
+        "laptop (back)",
+        "paper distractions: ball, kite, toy car",
+        "question mark"
+      ],
+      "camera": {
+        "move": "push-in",
+        "from_scale": 1.0,
+        "to_scale": 1.1
+      },
+      "sfx": [
+        "paper rustle bed",
+        "slide per distraction",
+        "pop on the question mark"
+      ],
+      "cues": {
+        "headline_1": "belajar",
+        "distract_ball": "online",
+        "headline_2": "anak",
+        "distract_kite": "boleh",
+        "qmark": "fokus"
+      },
+      "timing": {
+        "start_frame": 0,
+        "end_frame": 131,
+        "frames": 131,
+        "start_s": 0.0,
+        "end_s": 4.367
+      },
+      "vo": {
+        "file": "out/ep2/vo-scratch/fit/01.wav",
+        "raw_file": "out/ep2/vo-scratch/01.wav",
+        "raw_s": 3.544,
+        "fitted_s": 3.544,
+        "tempo": 1.0,
+        "start_frame": 9,
+        "end_frame": 116
+      }
+    },
+    {
+      "id": "e2-class",
+      "beat": "Small class",
+      "on_screen_text": [
+        {
+          "role": "stat",
+          "text": "6–8 MURID SEKELAS"
+        }
+      ],
+      "vo_text": "Di OCLC, satu kelas cuma enam hingga lapan murid.",
+      "vo_tts_text": "Di O C L C, satu kelas cuma enam hingga lapan murid.",
+      "characters": [],
+      "props": [
+        "logo",
+        "large laptop with six paper-cut kid tiles",
+        "stat card"
+      ],
+      "camera": {
+        "move": "push-in",
+        "from_scale": 1.0,
+        "to_scale": 1.04
+      },
+      "sfx": [
+        "pop on the logo",
+        "slide for the laptop",
+        "click per tile",
+        "thud on the stat card"
+      ],
+      "cues": {
+        "logo": "o",
+        "laptop": "l",
+        "tile_1": "satu",
+        "tile_2": "kelas",
+        "tile_3": "cuma",
+        "tile_4": "enam",
+        "tile_5": "hingga",
+        "tile_6": "lapan",
+        "stat": "enam"
+      },
+      "logo": true,
+      "timing": {
+        "start_frame": 131,
+        "end_frame": 282,
+        "frames": 151,
+        "start_s": 4.367,
+        "end_s": 9.4
+      },
+      "vo": {
+        "file": "out/ep2/vo-scratch/fit/02.wav",
+        "raw_file": "out/ep2/vo-scratch/02.wav",
+        "raw_s": 4.205,
+        "fitted_s": 4.205,
+        "tempo": 1.0,
+        "start_frame": 140,
+        "end_frame": 267
+      }
+    },
+    {
+      "id": "e2-attention",
+      "beat": "Attention",
+      "on_screen_text": [
+        {
+          "role": "headline",
+          "text": "KUMPULAN KECIL"
+        }
+      ],
+      "vo_text": "Kumpulan kecil, jadi guru lebih mudah beri perhatian.",
+      "vo_tts_text": "Kumpulan kecil, jadi guru lebih mudah beri perhatian.",
+      "characters": [
+        {
+          "id": "klik",
+          "pose": "neutral -> tap -> happy"
+        }
+      ],
+      "props": [
+        "laptop with six tiles",
+        "Klik's cursor clicking each tile in turn (ring ripple, tile lifts)"
+      ],
+      "camera": {
+        "move": "push-in",
+        "from_scale": 1.0,
+        "to_scale": 1.05
+      },
+      "sfx": [
+        "slide for the headline",
+        "click per tile"
+      ],
+      "cues": {
+        "headline": "kumpulan",
+        "click_1": "jadi",
+        "click_2": "guru",
+        "click_3": "lebih",
+        "click_4": "mudah",
+        "click_5": "beri",
+        "click_6": "perhatian"
+      },
+      "timing": {
+        "start_frame": 282,
+        "end_frame": 416,
+        "frames": 134,
+        "start_s": 9.4,
+        "end_s": 13.867
+      },
+      "vo": {
+        "file": "out/ep2/vo-scratch/fit/03.wav",
+        "raw_file": "out/ep2/vo-scratch/03.wav",
+        "raw_s": 3.632,
+        "fitted_s": 3.632,
+        "tempo": 1.0,
+        "start_frame": 291,
+        "end_frame": 400
+      }
+    },
+    {
+      "id": "e2-module",
+      "beat": "Digital module",
+      "on_screen_text": [
+        {
+          "role": "label",
+          "text": "Modul Latihan Digital"
+        }
+      ],
+      "vo_text": "Murid berlatih guna modul digital.",
+      "vo_tts_text": "Murid berlatih guna modul digital.",
+      "characters": [
+        {
+          "id": "boy",
+          "pose": "writing (tablet) -> happy"
+        }
+      ],
+      "props": [
+        "tablet worksheet: four answer lines fill, ticks land"
+      ],
+      "camera": {
+        "move": "push-in",
+        "from_scale": 1.0,
+        "to_scale": 1.06
+      },
+      "sfx": [
+        "slide for the card",
+        "pencil scratch",
+        "tick per row",
+        "ding on the last tick"
+      ],
+      "cues": {
+        "card": "murid",
+        "row_1": "berlatih",
+        "row_2": "guna",
+        "row_3": "modul",
+        "row_4": "digital"
+      },
+      "timing": {
+        "start_frame": 416,
+        "end_frame": 508,
+        "frames": 92,
+        "start_s": 13.867,
+        "end_s": 16.933
+      },
+      "vo": {
+        "file": "out/ep2/vo-scratch/fit/04.wav",
+        "raw_file": "out/ep2/vo-scratch/04.wav",
+        "raw_s": 2.238,
+        "fitted_s": 2.238,
+        "tempo": 1.0,
+        "start_frame": 425,
+        "end_frame": 493
+      }
+    },
+    {
+      "id": "e2-diagnostic",
+      "beat": "Diagnostic",
+      "on_screen_text": [
+        {
+          "role": "label",
+          "text": "Ujian Diagnostik"
+        }
+      ],
+      "vo_text": "Ujian diagnostik bantu kenal pasti kelemahan.",
+      "vo_tts_text": "Ujian diagnostik bantu kenal pasti kelemahan.",
+      "characters": [
+        {
+          "id": "klik",
+          "pose": "neutral -> tap"
+        }
+      ],
+      "props": [
+        "test paper (no scores)",
+        "Klik's cursor click",
+        "gold circle drawn round one item"
+      ],
+      "camera": {
+        "move": "push-in",
+        "from_scale": 1.0,
+        "to_scale": 1.05
+      },
+      "sfx": [
+        "slide for the card and the paper",
+        "click",
+        "pencil scratch for the circle"
+      ],
+      "cues": {
+        "card": "ujian",
+        "paper": "diagnostik",
+        "click": "kenal",
+        "circle": "pasti"
+      },
+      "timing": {
+        "start_frame": 508,
+        "end_frame": 626,
+        "frames": 118,
+        "start_s": 16.933,
+        "end_s": 20.867
+      },
+      "vo": {
+        "file": "out/ep2/vo-scratch/fit/05.wav",
+        "raw_file": "out/ep2/vo-scratch/05.wav",
+        "raw_s": 3.106,
+        "fitted_s": 3.106,
+        "tempo": 1.0,
+        "start_frame": 517,
+        "end_frame": 611
+      }
+    },
+    {
+      "id": "e2-report",
+      "beat": "Report",
+      "on_screen_text": [
+        {
+          "role": "label",
+          "text": "Laporan Kemajuan"
+        }
+      ],
+      "vo_text": "Ibu bapa pula dapat laporan kemajuan.",
+      "vo_tts_text": "Ibu bapa pula dapat laporan kemajuan.",
+      "characters": [
+        {
+          "id": "boy",
+          "pose": "excited"
+        },
+        {
+          "id": "girl",
+          "pose": "excited"
+        }
+      ],
+      "props": [
+        "progress report card (bars, no numbers)",
+        "gold tick"
+      ],
+      "camera": {
+        "move": "push-in",
+        "from_scale": 1.0,
+        "to_scale": 1.05
+      },
+      "sfx": [
+        "slide for the card",
+        "pop for the report",
+        "bars grow",
+        "ding on the tick"
+      ],
+      "cues": {
+        "card": "laporan",
+        "report": "dapat",
+        "bars": "laporan",
+        "tick": "kemajuan"
+      },
+      "timing": {
+        "start_frame": 626,
+        "end_frame": 730,
+        "frames": 104,
+        "start_s": 20.867,
+        "end_s": 24.333
+      },
+      "vo": {
+        "file": "out/ep2/vo-scratch/fit/06.wav",
+        "raw_file": "out/ep2/vo-scratch/06.wav",
+        "raw_s": 2.667,
+        "fitted_s": 2.667,
+        "tempo": 1.0,
+        "start_frame": 635,
+        "end_frame": 716
+      }
+    },
+    {
+      "id": "e2-payoff",
+      "beat": "Payoff / CTA",
+      "on_screen_text": [
+        {
+          "role": "headline",
+          "text": "PENDAFTARAN DIBUKA!"
+        },
+        {
+          "role": "contact",
+          "text": "WhatsApp {whatsapp_display}"
+        },
+        {
+          "role": "contact",
+          "text": "{website}"
+        }
+      ],
+      "vo_text": "Tempat terhad. Daftar sekarang!",
+      "vo_tts_text": "Tempat terhad. Daftar sekarang!",
+      "characters": [
+        {
+          "id": "boy",
+          "pose": "books"
+        },
+        {
+          "id": "girl",
+          "pose": "books"
+        },
+        {
+          "id": "klik",
+          "pose": "whatsapp"
+        }
+      ],
+      "props": [
+        "logo"
+      ],
+      "camera": {
+        "move": "hold",
+        "from_scale": 1.03,
+        "to_scale": 1.0
+      },
+      "sfx": [
+        "pop for the logo and headline",
+        "chime"
+      ],
+      "cues": {
+        "headline": "tempat",
+        "contact": "daftar"
+      },
+      "logo": true,
+      "timing": {
+        "start_frame": 730,
+        "end_frame": 900,
+        "frames": 170,
+        "start_s": 24.333,
+        "end_s": 30.0
+      },
+      "vo": {
+        "file": "out/ep2/vo-scratch/fit/07.wav",
+        "raw_file": "out/ep2/vo-scratch/07.wav",
+        "raw_s": 3.431,
+        "fitted_s": 3.431,
+        "tempo": 1.0,
+        "start_frame": 739,
+        "end_frame": 842
+      }
+    }
+  ]
+}

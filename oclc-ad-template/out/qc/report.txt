@@ -1,4 +1,4 @@
-OCLC UPKK 2027: QC report
+OCLC UPKK 2027: Program Cuti Sekolah: QC report
 ============================================================
 file      out/oclc-upkk-2027.mp4  (16.3 MB)
 video     h264 1080x1920 yuv420p 30/1 fps, range=tv matrix=bt709 primaries=bt709 trc=bt709
@@ -36,6 +36,6 @@ PASS  scene order, on-screen text, VO lines and scene Jawi identical to the appr
 PASS  Jawi words identical to the signed sheet: Jawi U+062C U+0627 U+0648 U+064A; membaca U+0645 U+0645 U+0628 U+0627 U+0686; mengeja U+0645 U+06A0 U+064A U+062C U+0627; menulis U+0645 U+0646 U+0648 U+0644 U+064A U+0633
 PASS  only signed Jawi words appear in the film (4 distinct)
 PASS  only the brand WhatsApp number appears
-          all numbers on screen: 019-823 0383 1 12 2 2027 3 4 6–8 (UPKK 2027, programme numbers, 4/3/12/6–8, the brand WhatsApp)
+          all numbers on screen: 019-823 0383 1 12 2 2027 3 4 6–8
 ============================================================
 ALL CHECKS PASS

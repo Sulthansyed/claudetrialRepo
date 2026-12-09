@@ -1,0 +1,11 @@
+source: scratch TTS
+fit: tempo 1.000x (speech untouched), pauses as recorded, lead 0.30s, breath 0.40s, VO-free ending 1.93s
+ # scene                 start            end  VO raw  VO fit    gap
+ 1 e2-hook         0f  0.000s   131f  4.367s   3.544s  3.544s  0.82s
+ 2 e2-class      131f  4.367s   282f  9.400s   4.205s  4.205s  0.83s
+ 3 e2-attention  282f  9.400s   416f 13.867s   3.632s  3.632s  0.83s
+ 4 e2-module     416f 13.867s   508f 16.933s   2.238s  2.238s  0.83s
+ 5 e2-diagnostic  508f 16.933s   626f 20.867s   3.106s  3.106s  0.83s
+ 6 e2-report     626f 20.867s   730f 24.333s   2.667s  2.667s  0.80s
+ 7 e2-payoff     730f 24.333s   900f 30.000s   3.431s  3.431s  2.24s
+total frames: 900 = 30.000 s

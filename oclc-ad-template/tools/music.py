@@ -12,7 +12,8 @@ import soundfile as sf
 from scipy.signal import butter, sosfilt
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-cfg = json.loads((ROOT / "config/upkk-2027.json").read_text())
+import sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from ctx import cfg, OUT
 fps, N = cfg["format"]["fps"], cfg["format"]["frames"]
 SR, T = 48000, N / fps
 t_end_vo = cfg["scenes"][-1]["vo"]["end_frame"] / fps          # resolution point
@@ -20,7 +21,8 @@ BARS = 12
 bar = t_end_vo / BARS
 bpm = 240 / bar
 beat = bar / 4
-rng = np.random.default_rng(5)
+MUS = cfg.get('music', {})
+rng = np.random.default_rng(MUS.get('seed', 5))
 L, R = np.zeros(int(T * SR)), np.zeros(int(T * SR))
 mid = lambda m: 440 * 2 ** ((m - 69) / 12)
 lp = lambda x, f: sosfilt(butter(2, f, 'low', fs=SR, output='sos'), x)
@@ -72,6 +74,8 @@ def hat(vel=1.0):
 
 # C major: Am - F - C - G, three times; then the final C
 prog = [("Am", [57, 60, 64], 45), ("F", [53, 57, 60], 41), ("C", [55, 60, 64], 48), ("G", [55, 59, 62], 43)]
+rot = MUS.get("rotate", 0) % 4
+prog = prog[rot:] + prog[:rot]          # a different chord order for each episode; same sounds
 scene_t = [s["timing"]["start_frame"] / fps for s in cfg["scenes"]]
 climax0, climax1 = scene_t[5], scene_t[6]
 for b in range(BARS):
@@ -112,8 +116,8 @@ n = len(L); f = int(0.35 * SR)
 fade = np.ones(n); fade[-f:] = np.linspace(1, 0, f) ** 2
 mix = np.stack([L * fade, R * fade], 1)
 mix /= np.abs(mix).max() / 0.8
-out = ROOT / "out/_work/music.wav"; out.parent.mkdir(parents=True, exist_ok=True)
+out = OUT / "_work/music.wav"; out.parent.mkdir(parents=True, exist_ok=True)
 sf.write(out, mix.astype(np.float32), SR, subtype="PCM_16")
-(ROOT / "out/_work/music.json").write_text(json.dumps({"bpm": round(bpm, 3), "bar_s": round(bar, 4), "bars": BARS,
-    "final_chord_s": round(tf, 3), "vo_end_s": round(t_end_vo, 3), "key": "C major", "progression": "Am F C G x3 -> C"}, indent=1))
+(OUT / "_work/music.json").write_text(json.dumps({"bpm": round(bpm, 3), "bar_s": round(bar, 4), "bars": BARS,
+    "final_chord_s": round(tf, 3), "vo_end_s": round(t_end_vo, 3), "key": "C major", "progression": " ".join(p[0] for p in prog) + " x3 -> C"}, indent=1))
 print(f"music: {bpm:.2f} BPM, bar {bar:.3f} s, final chord at {tf:.3f} s (VO ends {t_end_vo:.3f} s), {T:.3f} s")

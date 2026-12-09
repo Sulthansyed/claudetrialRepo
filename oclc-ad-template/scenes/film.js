@@ -18,7 +18,7 @@ const popS = (t, t0, d = 0.32) => (t < t0 ? 0 : backOut((t - t0) / d, 1.8));
 // slideK: smooth slide with a small overshoot (text and cards)
 const slideK = (t, t0, d = 0.42) => (t < t0 ? 0 : backOut((t - t0) / d, 1.15));
 
-export function createFilm({ brand, cfg, C, rigs, measure, words = {} }) {
+export function createFilm({ brand, cfg, C, rigs, measure, words = {}, extra = null }) {
   const W = cfg.format.width, H = cfg.format.height, FPS = cfg.format.fps;
   const SZ = cfg.safe_zone;
   const CX = (SZ.x0 + SZ.x1) / 2; // centre of the safe zone, not of the frame (keeps clear of the right-hand buttons)
@@ -415,6 +415,12 @@ export function createFilm({ brand, cfg, C, rigs, measure, words = {} }) {
       events: [{ t: 0.08, type: 'pop', v: 0.45, p: 1.3 }, { t: 0.15, type: 'slide', v: 0.3 }, { t: tH, type: 'pop', v: 0.4, p: 1.15 },
         { t: tC, type: 'slide', v: 0.45 }] };
   };
+
+  // An episode can register more scene layouts (same helpers, its own ids): see scenes/ep2.js.
+  if (extra) {
+    Object.assign(S, extra({ cfg, brand, C, rigs, measure, W, H, FPS, SZ, CX, SAFE_W, P, byId, txt, fit, block, T, badge, at, fig, logo, layer,
+      noProps, cue, voEnd, bob, floatY, popAt, clamp, lerp, inOut, outCubic, backOut, stepT, popK, popS, slideK, esc, FONT, piece, compose, qmark, star }));
+  }
 
   // ======================= frame =======================
   // One transition everywhere: the next scene is a fresh sheet of card sliding in from the right over the last

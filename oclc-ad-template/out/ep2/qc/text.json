@@ -1,0 +1,144 @@
+[
+ {
+  "text": "BELAJAR ONLINE?",
+  "visible": 128,
+  "first": 7,
+  "last": 134,
+  "settled": 13,
+  "outsideMotion": 6,
+  "seconds": 4.27,
+  "scene": "e2-hook"
+ },
+ {
+  "text": "ANAK BOLEH",
+  "visible": 65,
+  "first": 70,
+  "last": 134,
+  "settled": 33.1,
+  "outsideMotion": 4,
+  "seconds": 2.17,
+  "scene": "e2-hook"
+ },
+ {
+  "text": "FOKUS?",
+  "visible": 66,
+  "first": 70,
+  "last": 135,
+  "settled": 196.9,
+  "outsideMotion": 0,
+  "seconds": 2.2,
+  "scene": "e2-hook"
+ },
+ {
+  "text": "LOGO (e2-class)",
+  "visible": 139,
+  "first": 148,
+  "last": 286,
+  "settled": 14,
+  "outsideMotion": 0,
+  "seconds": 4.63,
+  "scene": "e2-class",
+  "logoMaxSkewPx": 0
+ },
+ {
+  "text": "6–8",
+  "visible": 64,
+  "first": 223,
+  "last": 286,
+  "settled": 245,
+  "outsideMotion": 0,
+  "seconds": 2.13,
+  "scene": "e2-class"
+ },
+ {
+  "text": "MURID SEKELAS",
+  "visible": 64,
+  "first": 223,
+  "last": 286,
+  "settled": 188,
+  "outsideMotion": 0,
+  "seconds": 2.13,
+  "scene": "e2-class"
+ },
+ {
+  "text": "KUMPULAN KECIL",
+  "visible": 131,
+  "first": 289,
+  "last": 419,
+  "settled": 40.8,
+  "outsideMotion": 3,
+  "seconds": 4.37,
+  "scene": "e2-attention"
+ },
+ {
+  "text": "Modul Latihan Digital",
+  "visible": 86,
+  "first": 427,
+  "last": 512,
+  "settled": 67,
+  "outsideMotion": 1,
+  "seconds": 2.87,
+  "scene": "e2-module"
+ },
+ {
+  "text": "Ujian Diagnostik",
+  "visible": 114,
+  "first": 518,
+  "last": 631,
+  "settled": 67,
+  "outsideMotion": 1,
+  "seconds": 3.8,
+  "scene": "e2-diagnostic"
+ },
+ {
+  "text": "Laporan Kemajuan",
+  "visible": 53,
+  "first": 682,
+  "last": 734,
+  "settled": 67,
+  "outsideMotion": 1,
+  "seconds": 1.77,
+  "scene": "e2-report"
+ },
+ {
+  "text": "LOGO (e2-payoff)",
+  "visible": 165,
+  "first": 735,
+  "last": 899,
+  "settled": 16,
+  "outsideMotion": 2,
+  "seconds": 5.5,
+  "scene": "e2-payoff",
+  "logoMaxSkewPx": 0
+ },
+ {
+  "text": "PENDAFTARAN DIBUKA!",
+  "visible": 163,
+  "first": 737,
+  "last": 899,
+  "settled": 18.4,
+  "outsideMotion": 4,
+  "seconds": 5.43,
+  "scene": "e2-payoff"
+ },
+ {
+  "text": "WhatsApp 019-823 0383",
+  "visible": 105,
+  "first": 795,
+  "last": 899,
+  "settled": 49.9,
+  "outsideMotion": 3,
+  "seconds": 3.5,
+  "scene": "e2-payoff"
+ },
+ {
+  "text": "oneclicklearningcentre.com",
+  "visible": 105,
+  "first": 795,
+  "last": 899,
+  "settled": 38,
+  "outsideMotion": 5,
+  "seconds": 3.5,
+  "scene": "e2-payoff"
+ }
+]

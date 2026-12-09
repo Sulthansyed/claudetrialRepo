@@ -7,6 +7,12 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// Which episode: OCLC_CFG names the config (default episode 1); outputs go to cfg.paths.out (default 'out').
+export const CFG_REL = process.env.OCLC_CFG || 'config/upkk-2027.json';
+export const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, CFG_REL), 'utf8'));
+export const OUT_REL = cfg.paths?.out || 'out';
+export const OUT = path.join(ROOT, OUT_REL);
+export const NAME = 'oclc-' + cfg.id;
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json',
   '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.css': 'text/css' };
 
@@ -25,7 +31,8 @@ export async function openPage(page, w, h, scale = 1) {
   const errors = [];
   pg.on('pageerror', (e) => errors.push(e.message));
   pg.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-  await pg.goto(`http://127.0.0.1:${server.address().port}/${page}`);
+  const q = page.startsWith('scenes/film.html') && !page.includes('?') ? `?cfg=${encodeURIComponent(CFG_REL)}&words=${encodeURIComponent(OUT_REL + '/vo-words.json')}` : '';
+  await pg.goto(`http://127.0.0.1:${server.address().port}/${page}${q}`);
   try { await pg.waitForFunction(() => window.READY === true, null, { timeout: 60000 }); }
   catch { throw new Error('page never set READY\n' + errors.join('\n')); }
   if (errors.length) throw new Error(errors.join('\n'));

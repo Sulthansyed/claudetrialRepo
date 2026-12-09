@@ -23,15 +23,18 @@ import { poses } from '../characters/poses.js';
 
 document.getElementById('fonts').textContent = fontCSS;
 const { brand, C } = await loadBrand();
-const cfg = await (await fetch('../config/upkk-2027.json')).json();
+const params = new URLSearchParams(location.search);
+const cfg = await (await fetch('../' + (params.get('cfg') || 'config/upkk-2027.json'))).json();
 await fontsReady(['800 40px Montserrat', '700 40px Montserrat', '400 40px Montserrat', '700 40px "Noto Naskh Arabic"']);
 const ctx = document.createElement('canvas').getContext('2d');
 const cache = new Map();
 const measure = (s, font) => { const k = font + '|' + s; if (!cache.has(k)) { ctx.font = font; cache.set(k, ctx.measureText(s).width); } return cache.get(k); };
 const rigs = { boy: boy(C), girl: girl(C), klik: klik(C), poses };
-const words = await fetch('../out/vo-words.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-const film = createFilm({ brand, cfg, C, rigs, measure, words });
-const safe = new URLSearchParams(location.search).has('safe');
+const words = await fetch('../' + (params.get('words') || 'out/vo-words.json')).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+// an episode can bring its own scene layouts (cfg.layout_module), registered next to the built-in ones
+const extra = cfg.layout_module ? (await import('../' + cfg.layout_module)).default : null;
+const film = createFilm({ brand, cfg, C, rigs, measure, words, extra });
+const safe = params.has('safe');
 const root = document.getElementById('root');
 
 window.DUR = film.DUR;

@@ -1,0 +1,41 @@
+OCLC Episode 2: Online ke? Anak fokus tak?: QC report
+============================================================
+file      out/ep2/oclc-ep2.mp4  (16.9 MB)
+video     h264 1080x1920 yuv420p 30/1 fps, range=tv matrix=bt709 primaries=bt709 trc=bt709
+audio     aac 48000 Hz, 2 ch, 30.000 s
+PASS  frame count 900 (need 900)
+PASS  duration 30.000 s (need 30.000 s)
+PASS  H.264 1080x1920 yuv420p 30 fps
+PASS  bt709 limited range, tagged
+PASS  AAC 48 kHz stereo
+PASS  loudness -14.0 LUFS integrated (target -14)
+PASS  true peak -1.5 dBTP (limit -1.0)
+          loudness range 2.4 LU
+PASS  colour: cream background matches the PNG within ±3 (worst 1)
+          f0: png (249, 246, 238) mp4 (249, 245, 237), frame mean |diff| 1.03
+          f450: png (249, 246, 238) mp4 (249, 245, 237), frame mean |diff| 0.89
+          f899: png (249, 246, 238) mp4 (249, 245, 237), frame mean |diff| 0.77
+PASS  VO-free ending 1.93 s (need >= 1.8 s)
+PASS  voice at 1.0x (as recorded)
+          scene        frames      start     end
+          e2-hook        0-131   0.000s  4.367s
+          e2-class     131-282   4.367s  9.400s
+          e2-attention 282-416   9.400s 13.867s
+          e2-module    416-508  13.867s 16.933s
+          e2-diagnostic 508-626  16.933s 20.867s
+          e2-report    626-730  20.867s 24.333s
+          e2-payoff    730-900  24.333s 30.000s
+PASS  every text readable >= 1.2 s (shortest: Laporan Kemajuan 1.77 s)
+PASS  no text touches the safe-zone edge in its settled position
+          text touching the safe-zone edge (settled margin < 4 px): none
+          closest settled margins: BELAJAR ONLINE? 13px, LOGO (e2-class) 14px, LOGO (e2-payoff) 16px, PENDAFTARAN DIBUKA! 18.4px, ANAK BOLEH 33.1px
+          10 items pass outside the zone only while sliding/popping in or out (entrance overshoot, transitions)
+PASS  logo square (undistorted) in every scene: LOGO (e2-class) skew 0px, LOGO (e2-payoff) skew 0px
+PASS  characters/ and config/brand.json identical to the approved commit 8322a10
+PASS  voice-over lines identical to the approved draft (episodes/ep2/lines.json)
+PASS  on-screen text identical to the approved draft
+PASS  no Arabic-script text on screen (0 found, 0 signed off)
+PASS  only the brand WhatsApp number appears
+          all numbers on screen: 019-823 0383 6–8
+============================================================
+ALL CHECKS PASS

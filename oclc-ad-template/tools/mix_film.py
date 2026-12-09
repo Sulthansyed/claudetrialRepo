@@ -17,11 +17,11 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import sfx_paper as fx
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-cfg = json.loads((ROOT / "config/upkk-2027.json").read_text())
+from ctx import cfg, OUT
 fps, N = cfg["format"]["fps"], cfg["format"]["frames"]
 SR = fx.SR
 n = int(round(N / fps * SR))
-evp = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "out/_work/film/events.json"
+evp = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else OUT / "_work/film/events.json"
 DUCK_DB, MUSIC_DB, FOLEY_DB = 11.0, -8.0, -13.0
 
 
@@ -63,7 +63,7 @@ voice *= db(-20) / vrms                              # speech RMS at -20 dBFS be
 
 # ---------- music + ducking ----------
 own = ROOT / "assets/music/bed.wav"
-mp = own if own.exists() else ROOT / "out/_work/music.wav"
+mp = own if own.exists() else OUT / "_work/music.wav"
 m, sr = sf.read(mp); assert sr == SR, f"{mp} must be 48 kHz"
 if m.ndim == 1: m = np.stack([m, m], 1)
 m = m[:n] if len(m) >= n else np.vstack([m, np.zeros((n - len(m), 2))])
@@ -109,10 +109,10 @@ mix = limit(mix, -1.5)
 I2, TP2 = measure(mix)
 if abs(I2 + 14) > 0.3:                              # the limiter may shave a little: correct once, limit again
     mix = limit(mix * db(-14.0 - I2), -1.5); I2, TP2 = measure(mix)
-out = ROOT / "out/_work/mix.wav"
+out = OUT / "_work/mix.wav"
 sf.write(out, mix.astype(np.float32), SR, subtype="FLOAT")
 vo_full = voice * db(-3) * gain
-sf.write(ROOT / "out/vo-full.wav", vo_full.astype(np.float32), SR, subtype="PCM_24")
+sf.write(OUT / "vo-full.wav", vo_full.astype(np.float32), SR, subtype="PCM_24")
 
 # report: how far the voice sits above the music while speaking
 sp = env > 0.9
@@ -123,4 +123,4 @@ m_free = 20 * np.log10(np.sqrt(np.mean(m[mo] ** 2)) + 1e-12)
 print(f"music: {mp.relative_to(ROOT)}; foley events: {len(events)}")
 duck_applied = -20 * np.log10(np.mean(duck[sp]))
 print(f"voice {v_db:.1f} dB, music under speech {m_db:.1f} dB -> voice {v_db - m_db:.1f} dB on top; music ducked {duck_applied:.1f} dB under speech")
-print(f"master: {I2:.2f} LUFS integrated, true peak {TP2:.2f} dBTP -> {out.relative_to(ROOT)}; out/vo-full.wav {len(vo_full) / SR:.3f} s")
+print(f"master: {I2:.2f} LUFS integrated, true peak {TP2:.2f} dBTP -> {out.relative_to(ROOT)}; {(OUT / 'vo-full.wav').relative_to(ROOT)} {len(vo_full) / SR:.3f} s")

@@ -1,4 +1,4 @@
-# Episode 2: "Online ke? Anak fokus tak?" (DRAFT, not built)
+# Episode 2: "Online ke? Anak fokus tak?" (BUILT: out/ep2/oclc-ep2.mp4)
 
 Same format as episode 1: 1080x1920, 30 fps, 30.000 s / 900 frames, Bahasa Melayu, scratch voice then the recorded one.
 Same locked characters, palette, paper-cut look, 9-frame paper-slide transition, Jawi rules and safe zone.
@@ -20,3 +20,9 @@ Everything else is reused from episode 1.
 Open questions for approval
 - "guru lebih mudah beri perhatian" (line 3) is a mild claim that follows from small classes. Keep it, or soften to just "kumpulan kecil"?
 - "ke" in line 1 is colloquial ("ke" = "kah"). Alternatives that also transcribe cleanly: "tak" or "Boleh ke anak fokus?".
+
+## As built (differences from the plan)
+- Scene 3: Klik's cursor leaves the antenna and flies to each tile (a flying copy of the same cursor shape) instead of the antenna itself reaching, because Klik's body sits below its antenna tip and would cover the tiles. One click per tile, on the words "jadi guru lebih mudah beri perhatian"; Klik's own cursor is hidden while its copy is away.
+- Scene 2: each of the six tiles pops on a spoken word ("satu kelas cuma enam hingga lapan"); the stat card lands on "enam".
+- Scenes 4-6 use the same label-card style as episode 1's climax. No scores or numbers appear on the test paper or the report.
+- Not made: thumbnail and caption (not requested).

@@ -1,0 +1,44 @@
+[
+ {
+  "scene": 1,
+  "id": "e2-hook",
+  "start_frame": 0,
+  "end_frame": 131
+ },
+ {
+  "scene": 2,
+  "id": "e2-class",
+  "start_frame": 131,
+  "end_frame": 282
+ },
+ {
+  "scene": 3,
+  "id": "e2-attention",
+  "start_frame": 282,
+  "end_frame": 416
+ },
+ {
+  "scene": 4,
+  "id": "e2-module",
+  "start_frame": 416,
+  "end_frame": 508
+ },
+ {
+  "scene": 5,
+  "id": "e2-diagnostic",
+  "start_frame": 508,
+  "end_frame": 626
+ },
+ {
+  "scene": 6,
+  "id": "e2-report",
+  "start_frame": 626,
+  "end_frame": 730
+ },
+ {
+  "scene": 7,
+  "id": "e2-payoff",
+  "start_frame": 730,
+  "end_frame": 900
+ }
+]

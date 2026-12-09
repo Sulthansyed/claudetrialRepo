@@ -4,9 +4,8 @@
 // incoming sheet), its settled margin to the safe-zone edges, and frames where motion takes it outside the zone.
 import fs from 'node:fs';
 import path from 'node:path';
-import { openPage, ROOT } from './page.mjs';
+import { openPage, ROOT, cfg, OUT } from './page.mjs';
 
-const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/upkk-2027.json'), 'utf8'));
 const { width: W, height: H, fps: FPS, frames: N } = cfg.format;
 const Z = cfg.safe_zone;
 const { pg, close } = await openPage('scenes/film.html', W, H);
@@ -53,8 +52,8 @@ per.forEach((items, f) => {
 });
 const rows = [...stats.values()].map((s) => ({ ...s, seconds: +(s.visible / FPS).toFixed(2), scene: s.first !== null ? sceneOf(s.first) : '-',
   logoMaxSkewPx: s.aspect.length ? +Math.max(...s.aspect).toFixed(2) : undefined, aspect: undefined }));
-fs.mkdirSync(path.join(ROOT, 'out/qc'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'out/qc/text.json'), JSON.stringify(rows, null, 1));
+fs.mkdirSync(path.join(OUT, 'qc'), { recursive: true });
+fs.writeFileSync(path.join(OUT, 'qc/text.json'), JSON.stringify(rows, null, 1));
 let bad = 0;
 for (const r of rows) {
   const short = !r.text.startsWith('LOGO') && r.seconds < 1.2, touch = r.settled !== null && r.settled < 4;

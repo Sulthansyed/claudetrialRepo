@@ -2,7 +2,7 @@
 
 Reusable set-up for One Click Learning Centre ads made in code, in a **layered cardstock paper-cut** style.
 Everything an ad says (text, voice-over lines, timing rules, which word each beat waits for, colours, contact)
-lives in `config/`; the characters and the scene layouts are code that a new ad reuses.
+lives in `config/` (one file per episode); the characters and the scene layouts are code that a new ad reuses.
 
 **Status:** Steps 1 and 2 approved, Jawi signed off by a KAFA teacher. Step 3 rendered: the full 30 s film with
 the scratch voice. The recorded voice drops in with one command (see "Swap in the real voice-over").
@@ -19,6 +19,24 @@ the scratch voice. The recorded voice drops in with one command (see "Swap in th
 | `qc/contact-sheet.png`, `qc/report.txt`, `qc/text.json` | QC: one frame a second, and the checks below |
 | `frames/`, `frames-safezone/`, `jawi-check.png`, `scene1-test.mp4` | Step 2 previews (approved) |
 | `character-sheet.png`, `test-frame-9x16.png` | Step 1 (approved) |
+
+## Episodes
+
+| Episode | Config | Layouts | Output |
+|---|---|---|---|
+| 1: UPKK 2027 programmes | `config/upkk-2027.json` | `scenes/film.js` | `out/` (`oclc-upkk-2027.*`) |
+| 2: Online ke? Anak fokus tak? | `config/ep2.json` | `scenes/ep2.js` (`layout_module`) | `out/ep2/` (`oclc-ep2.*`) |
+
+Every tool reads the episode from the `OCLC_CFG` environment variable (default: episode 1), so for episode 2:
+
+```sh
+OCLC_CFG=config/ep2.json npm run render     # voice, timing, music, frames, mix, encode, QC (~3.5 min)
+OCLC_CFG=config/ep2.json npm run qc
+```
+
+Episode 2's recorded voice goes in `assets/vo/ep2/01.wav`…`07.wav` (set by `vo.final_dir`), with the same swap rules as below.
+Its approved draft lines and animation plan are in `episodes/ep2/`; `tools/vo_check.py` synthesises draft lines and transcribes them back
+with Whisper (Malay) to check the pronunciation before anything is recorded. Episode 2 has no thumbnail or caption yet.
 
 ## Render
 
@@ -63,9 +81,10 @@ If a new recording says a beat word differently (or a line is reworded), check `
   - `format`, `safe_zone`, `vo` (timing rules: lead-in, breath, `end_hold_s`, `max_speedup`): shared settings.
   - Timing fields (`timing`, `vo`) are written by the build; don't edit them by hand.
 
-The seven scene layouts (hook, curiosity, programme-1, programme-2, structure, climax, payoff) are functions in
-`scenes/film.js`, keyed by scene `id`. A new ad with the same seven beats needs only config changes; a different kind
-of beat needs a new function there.
+Scene layouts are functions keyed by scene `id`. Episode 1's seven (hook, curiosity, programme-1, programme-2, structure, climax,
+payoff) are in `scenes/film.js`; an episode can bring its own in a module named by `layout_module` (episode 2: `scenes/ep2.js`,
+ids `e2-*`), which gets the same helpers (text, cards, characters, logo, cues, stepped motion). A new ad with the same beats
+needs only config changes; a different kind of beat needs a new layout function.
 
 ## Where things live
 

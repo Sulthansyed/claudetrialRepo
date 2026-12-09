@@ -18,7 +18,8 @@ import numpy as np
 import soundfile as sf
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CFG = ROOT / "config/upkk-2027.json"
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from ctx import CFG_PATH as CFG, OUT, NAME
 cfg = json.loads(CFG.read_text())
 fps, total_f = cfg["format"]["fps"], cfg["format"]["frames"]
 V = cfg["vo"]
@@ -168,9 +169,9 @@ def ts(t):
 
 
 srt = "\n".join(f"{k + 1}\n{ts(a)} --> {ts(b)}\n{t}\n" for k, (a, b, t) in enumerate(cues))
-(ROOT / "out/subtitles-draft.srt").write_text(srt, encoding="utf-8")
-(ROOT / "out/oclc-upkk-2027.srt").write_text(srt, encoding="utf-8")
-(ROOT / "out/timing.json").write_text(json.dumps([{"scene": r[0], "id": r[1], "start_frame": r[2], "end_frame": r[3]} for r in rows], indent=1))
+(OUT / "subtitles-draft.srt").write_text(srt, encoding="utf-8")
+(OUT / f"{NAME}.srt").write_text(srt, encoding="utf-8")
+(OUT / "timing.json").write_text(json.dumps([{"scene": r[0], "id": r[1], "start_frame": r[2], "end_frame": r[3]} for r in rows], indent=1))
 
 print(f"source: {'assets/vo (recorded)' if all((ROOT / f'assets/vo/{i + 1:02d}.wav').exists() for i in range(n)) else 'scratch TTS'}")
 print(f"fit: tempo {tempo:.3f}x ({'speech untouched' if tempo == 1.0 else 'SPED UP'}), pauses {'shortened to sentence ' + str(SENT) + 's / comma ' + str(COMMA) + 's' if tightened else 'as recorded'}, "

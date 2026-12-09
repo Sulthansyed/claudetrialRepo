@@ -7,12 +7,13 @@ Writes out/vo-scratch/NN.wav (48 kHz mono, edge silence trimmed) and prints meas
 import asyncio, json, pathlib, shutil, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-cfg = json.loads((ROOT / "config/upkk-2027.json").read_text())
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from ctx import cfg, OUT
 VOICE = cfg["vo"]["scratch_voice"]
 RATE = cfg["vo"].get("scratch_rate", "+0%")
-out = ROOT / "out/vo-scratch"
+out = ROOT / cfg["vo"]["scratch_dir"]
 out.mkdir(parents=True, exist_ok=True)
-work = ROOT / "out/_work/vo"
+work = OUT / "_work/vo"
 work.mkdir(parents=True, exist_ok=True)
 
 def dur(p):
@@ -38,7 +39,7 @@ async def tts(text, path):
     await edge_tts.Communicate(text, VOICE, rate=RATE).save(str(path))
 
 scenes = cfg["scenes"]
-own = [ROOT / f"assets/vo/{i + 1:02d}.wav" for i in range(len(scenes))]
+own = [ROOT / cfg["vo"]["final_dir"] / f"{i + 1:02d}.wav" for i in range(len(scenes))]
 use_own = all(p.exists() for p in own)
 # scratch lines are only re-synthesised when their text or the voice changed (so a render works offline)
 stamp = out / "lines.json"

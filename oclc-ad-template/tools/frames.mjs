@@ -3,9 +3,8 @@
 //   node tools/frames.mjs seq <t0> <t1> <dir>  -> <dir>/00000.png ... at the film fps (frame-exact)
 import fs from 'node:fs';
 import path from 'node:path';
-import { openPage, ROOT } from './page.mjs';
+import { openPage, ROOT, cfg, OUT } from './page.mjs';
 
-const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/upkk-2027.json'), 'utf8'));
 const { width: W, height: H, fps: FPS } = cfg.format;
 const [cmd, ...args] = process.argv.slice(2);
 const { pg, close } = await openPage('scenes/film.html', W, H);
@@ -21,10 +20,10 @@ if (cmd === 'keyframes') {
   let problems = 0;
   for (const [i, s] of scenes.entries()) {
     const t = Math.max(s.t0, s.t1 - 0.3); // settled: everything has landed
-    await shot(t, path.join(ROOT, `out/frames/scene-${i + 1}.png`));
+    await shot(t, path.join(OUT, `frames/scene-${i + 1}.png`));
     const bad = await pg.evaluate(() => window.checkSafe());
     const sizes = await pg.evaluate(() => window.textSizes());
-    await shot(t, path.join(ROOT, `out/frames-safezone/scene-${i + 1}.png`), true);
+    await shot(t, path.join(OUT, `frames-safezone/scene-${i + 1}.png`), true);
     const minPx = Math.min(...sizes.map((x) => x.size));
     // logo: rendered size and aspect (must stay square, i.e. undistorted)
     const lines = [];
