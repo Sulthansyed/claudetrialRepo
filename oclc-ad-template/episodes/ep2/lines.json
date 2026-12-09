@@ -1,0 +1,29 @@
+{
+  "episode": "ep2",
+  "working_title": "Online ke? Anak fokus tak?",
+  "voice": "ms-MY-YasminNeural",
+  "status": "DRAFT for approval. Not rendered. Nothing here is a claim beyond the approved facts in config/brand.json and the Step 2/3 briefs.",
+  "lines": [
+    { "id": 1, "beat": "Hook",      "on_screen": ["BELAJAR ONLINE?", "ANAK BOLEH FOKUS?"],
+      "vo": "Belajar online? Anak boleh fokus ke?",
+      "tts": "Belajar online? Anak boleh fokus ke?" },
+    { "id": 2, "beat": "Small class", "on_screen": ["6–8 MURID SEKELAS"],
+      "vo": "Di OCLC, satu kelas cuma enam hingga lapan murid.",
+      "tts": "Di O C L C, satu kelas cuma enam hingga lapan murid." },
+    { "id": 3, "beat": "Attention", "on_screen": ["KUMPULAN KECIL"],
+      "vo": "Kumpulan kecil, jadi guru lebih mudah beri perhatian.",
+      "tts": "Kumpulan kecil, jadi guru lebih mudah beri perhatian." },
+    { "id": 4, "beat": "Digital module", "on_screen": ["Modul Latihan Digital"],
+      "vo": "Murid berlatih guna modul digital.",
+      "tts": "Murid berlatih guna modul digital." },
+    { "id": 5, "beat": "Diagnostic", "on_screen": ["Ujian Diagnostik"],
+      "vo": "Ujian diagnostik bantu kenal pasti kelemahan.",
+      "tts": "Ujian diagnostik bantu kenal pasti kelemahan." },
+    { "id": 6, "beat": "Report", "on_screen": ["Laporan Kemajuan"],
+      "vo": "Ibu bapa pula dapat laporan kemajuan.",
+      "tts": "Ibu bapa pula dapat laporan kemajuan." },
+    { "id": 7, "beat": "CTA", "on_screen": ["PENDAFTARAN DIBUKA!", "WhatsApp {whatsapp_display}", "{website}"],
+      "vo": "Tempat terhad. Daftar sekarang!",
+      "tts": "Tempat terhad. Daftar sekarang!" }
+  ]
+}
